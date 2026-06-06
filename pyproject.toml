@@ -1,0 +1,37 @@
+[project]
+name = "realtime-object-detection"
+version = "0.1.0"
+description = "Real-time object detection portfolio project (YOLO-based) optimized for a 3GB GPU"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ultralytics>=8.3.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "opencv-python>=4.10.0",
+    "gradio>=5.0.0",
+    "matplotlib>=3.9.0",
+    "pandas>=2.2.0",
+]
+
+# --- uv: on Windows use CUDA 12.4 PyTorch wheels (GTX 1060); on macOS use the
+#     default PyPI wheels, which already include Apple MPS (Metal) support. ---
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu124", marker = "sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu124", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv]
+# keep the resolver from trying to grab a CPU torch from pypi
+override-dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realtime_detect"]

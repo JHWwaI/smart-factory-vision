@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# uv
+uv.lock
+
+# project artifacts
+runs/
+datasets/
+*.pt
+!yolo*n.pt        # allow committing the tiny nano weights if you want
+outputs/
+*.mp4
+*.avi
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
