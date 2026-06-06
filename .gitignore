@@ -21,3 +21,7 @@ outputs/
 Thumbs.db
 .vscode/
 .idea/
+
+# local editor/test artifacts
+.claude/
+bus.jpg
