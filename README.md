@@ -44,12 +44,19 @@ uv run python -m realtime_detect.app
 
 ## 🎓 커스텀 데이터로 학습하기 (3단계)
 
-1. 데이터셋을 YOLO 포맷으로 준비하고 `data.yaml` 작성
+1. 데이터셋 준비 — NEU 강판 결함 데이터셋은 스크립트 한 줄로 받습니다:
+
+   ```bash
+   uv run python scripts/get_data.py     # datasets/neu/ 에 자동 준비 + data.yaml 생성
+   ```
+
+   (다른 데이터셋은 YOLO 포맷으로 두고 `data.yaml`만 직접 작성하면 됩니다.)
 2. 학습:
 
-   ```powershell
-   uv run python -m realtime_detect.train --data datasets/<name>/data.yaml --epochs 50
+   ```bash
+   uv run python -m realtime_detect.train --data datasets/neu/data.yaml --epochs 100 --imgsz 320 --batch 8 --workers 2
    ```
+   > 메모리 여유가 큰 기기(예: M1 16GB)면 `--batch 16 --workers 4` 로 키워도 됩니다.
 
 3. `runs/detect/train/weights/best.pt` 가 생성되면 그 가중치로 탐지:
 
